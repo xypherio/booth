@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>One more photo before midnight?</title>
+<style>body{margin:0;min-height:100dvh;display:grid;place-content:center;justify-items:center;gap:18px;padding:24px;box-sizing:border-box;text-align:center;font:22px/1.45 Georgia,serif;color:#fff3dc;background:linear-gradient(#0f1550,#39297c 58%,#a7487f)}button{font:inherit;padding:12px 24px;border:0;border-radius:12px;background:#fff3dc;color:#8e1022}</style>
+</head>
+<body>
+<p id="m" role="status">Lighting up the booth…</p>
+<script>
+const say=(t,again)=>{m.textContent=t;if(again){const b=document.createElement('button');b.textContent='Try again';b.onclick=()=>location.reload();document.body.append(b)}};
+(async()=>{
+  const k=location.hash.slice(1);
+  if(!/^[\w-]{22}$/.test(k))return say('This page opens with the full link inside the heart. Scan the heart again.');
+  let d;
+  try{const r=await fetch('page.bin');if(!r.ok)throw 0;d=await r.arrayBuffer()}
+  catch{return say('The booth didn’t load. Check your internet connection.',true)}
+  let html;
+  try{
+    const raw=Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')+'=='),c=>c.charCodeAt(0));
+    const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+    html=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},key,d.slice(12)));
+  }catch{return say('This link doesn’t match the page. Scan the heart again.')}
+  document.open();document.write(html);document.close();
+})();
+</script>
+</body>
+</html>
