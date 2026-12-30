@@ -7,17 +7,56 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <title>One more photo before midnight?</title>
-<style>body{margin:0;min-height:100dvh;display:grid;place-content:center;justify-items:center;gap:18px;padding:24px;box-sizing:border-box;text-align:center;font:22px/1.45 Georgia,serif;color:#fff3dc;background:linear-gradient(#0f1550,#39297c 58%,#a7487f)}button{font:inherit;padding:12px 24px;border:0;border-radius:12px;background:#fff3dc;color:#8e1022}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Caveat+Brush&family=Italiana&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#0a0e38;height:100dvh;display:grid;place-items:center;overflow:hidden}
+#s{container-type:size;position:relative;width:min(100vw,56dvh);height:100dvh;overflow:hidden;text-align:center;color:#fff3dc;font:25px/1.4 Italiana,Georgia,serif;background:linear-gradient(#0f1550 0,#39297c 58%,#a7487f 86%,#f39a6b)}
+@media(max-width:600px){#s{width:100vw}}
+#s::before{content:"";position:absolute;inset:0;background:#060824;opacity:.72}
+/* same place and size as on the cover, so the lights stay put when the page takes over */
+.lights{position:absolute;left:0;top:33cqh;width:100%;height:12cqh;overflow:visible;transform:scale(1.0667)}
+.lamp{animation:lamp 2.6s calc(var(--i)*-.7s) ease-in-out infinite alternate}
+@keyframes lamp{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.lamp :not(:nth-child(2)){opacity:.1}
+.lamp circle:first-child{opacity:0}
+.lit .lamp :nth-child(3),.lit .lamp :nth-child(4){animation:on .9s both}
+.lit .lamp circle:first-child{animation:halo 1.3s both}
+@keyframes on{0%,24%,40%{opacity:.1}14%,32%{opacity:.9}60%,to{opacity:1}}
+@keyframes halo{0%,40%{opacity:0;transform:scale(.3)}65%{opacity:.6;transform:scale(1.5)}to{opacity:.2;transform:scale(1)}}
+.lamp circle:first-child{transform-origin:0 10px}
+#w{position:absolute;left:10cqw;right:10cqw;top:52cqh;display:grid;gap:18px;justify-items:center;transition:opacity .7s}
+#m{animation:breathe 2.2s ease-in-out infinite alternate}
+@keyframes breathe{from{opacity:.55}to{opacity:1}}
+.go #w{opacity:0}
+button{font:inherit;padding:12px 24px;border:0;border-radius:25px;background:#fff3dc;color:#8e1022}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
+</style>
 </head>
 <body>
-<p id="m" role="status">Lighting up the booth…</p>
+<div id="s"><svg class="lights" viewBox="0 0 400 100" aria-hidden="true"><path d="M-110 -14Q60 112 200 20Q340 112 510 -14" fill="none" stroke="#e8d3b0" stroke-width="1.6"/><g transform="translate(-43.2 27.7)"><g class="lamp" style="--i:0"><circle cy="10" r="13" fill="#ffd98a" opacity=".2"/><path fill="#5a3a12" d="M-2.4-1h4.8v6h-4.8z"/><path fill="#ffe3a0" d="M0 4c4 2 5 5 5 7.500a5 5 0 0 1-10 0C-5 9-4 6 0 4z"/><circle cx="-1.500" cy="10" r="1.500" fill="#fff"/></g></g><g transform="translate(-10.7 42.0)"><g class="lamp" style="--i:1"><circle cy="10" r="13" fill="#ffd98a" opacity=".2"/><path fill="#5a3a12" d="M-2.4-1h4.8v6h-4.8z"/><path fill="#ffe3a0" d="M0 4c4 2 5 5 5 7.500a5 5 0 0 1-10 0C-5 9-4 6 0 4z"/><circle cx="-1.500" cy="10" r="1.500" fill="#fff"/></g></g><g transform="translate(21.2 51.9)"><g class="lamp" style="--i:2"><circle cy="10" r="13" fill="#ffd98a" opacity=".2"/><path fill="#5a3a12" d="M-2.4-1h4.8v6h-4.8z"/><path fill="#ffe3a0" d="M0 4c4 2 5 5 5 7.500a5 5 0 0 1-10 0C-5 9-4 6 0 4z"/><circle cx="-1.500" cy="10" r="1.500" fill="#fff"/></g></g><g transform="translate(52.5 57.5)"><g class="lamp" style="--i:3"><circle cy="10" r="13" fill="#ffd98a" opacity=".2"/><path fill="#5a3a12" d="M-2.4-1h4.8v6h-4.8z"/><path fill="#ffe3a0" d="M0 4c4 2 5 5 5 7.500a5 5 0 0 1-10 0C-5 9-4 6 0 4z"/><circle cx="-1.500" cy="10" r="1.500" fill="#fff"/></g></g><g transform="translate(83.2 58.7)"><g class="lamp" style="--i:4"><circle cy="10" r="13" fill="#ffd98a" opacity=".2"/><path fill="#5a3a12" d="M-2.4-1h4.8v6h-4.8z"/><path fill="#ffe3a0" d="M0 4c4 2 5 5 5 7.500a5 5 0 0 1-10 0C-5 9-4 6 0 4z"/><circle cx="-1.500" cy="10" r="1.500" fill="#fff"/></g></g><g transform="translate(113.3 55.6)"><g class="lamp" style="--i:5"><circle cy="10" r="13" fill="#ffd98a" opacity=".2"/><path fill="#5a3a12" d="M-2.4-1h4.8v6h-4.8z"/><path fill="#ffe3a0" d="M0 4c4 2 5 5 5 7.500a5 5 0 0 1-10 0C-5 9-4 6 0 4z"/><circle cx="-1.500" cy="10" r="1.500" fill="#fff"/></g></g><g transform="translate(142.8 48.1)"><g class="lamp" style="--i:6"><circle cy="10" r="13" fill="#ffd98a" opacity=".2"/><path fill="#5a3a12" d="M-2.4-1h4.8v6h-4.8z"/><path fill="#ffe3a0" d="M0 4c4 2 5 5 5 7.500a5 5 0 0 1-10 0C-5 9-4 6 0 4z"/><circle cx="-1.500" cy="10" r="1.500" fill="#fff"/></g></g><g transform="translate(171.7 36.2)"><g class="lamp" style="--i:7"><circle cy="10" r="13" fill="#ffd98a" opacity=".2"/><path fill="#5a3a12" d="M-2.4-1h4.8v6h-4.8z"/><path fill="#ffe3a0" d="M0 4c4 2 5 5 5 7.500a5 5 0 0 1-10 0C-5 9-4 6 0 4z"/><circle cx="-1.500" cy="10" r="1.500" fill="#fff"/></g></g><g transform="translate(443.2 27.7)"><g class="lamp" style="--i:3"><circle cy="10" r="13" fill="#ffd98a" opacity=".2"/><path fill="#5a3a12" d="M-2.4-1h4.8v6h-4.8z"/><path fill="#ffe3a0" d="M0 4c4 2 5 5 5 7.500a5 5 0 0 1-10 0C-5 9-4 6 0 4z"/><circle cx="-1.500" cy="10" r="1.500" fill="#fff"/></g></g><g transform="translate(410.7 42.0)"><g class="lamp" style="--i:4"><circle cy="10" r="13" fill="#ffd98a" opacity=".2"/><path fill="#5a3a12" d="M-2.4-1h4.8v6h-4.8z"/><path fill="#ffe3a0" d="M0 4c4 2 5 5 5 7.500a5 5 0 0 1-10 0C-5 9-4 6 0 4z"/><circle cx="-1.500" cy="10" r="1.500" fill="#fff"/></g></g><g transform="translate(378.8 51.9)"><g class="lamp" style="--i:5"><circle cy="10" r="13" fill="#ffd98a" opacity=".2"/><path fill="#5a3a12" d="M-2.4-1h4.8v6h-4.8z"/><path fill="#ffe3a0" d="M0 4c4 2 5 5 5 7.500a5 5 0 0 1-10 0C-5 9-4 6 0 4z"/><circle cx="-1.500" cy="10" r="1.500" fill="#fff"/></g></g><g transform="translate(347.5 57.5)"><g class="lamp" style="--i:6"><circle cy="10" r="13" fill="#ffd98a" opacity=".2"/><path fill="#5a3a12" d="M-2.4-1h4.8v6h-4.8z"/><path fill="#ffe3a0" d="M0 4c4 2 5 5 5 7.500a5 5 0 0 1-10 0C-5 9-4 6 0 4z"/><circle cx="-1.500" cy="10" r="1.500" fill="#fff"/></g></g><g transform="translate(316.8 58.7)"><g class="lamp" style="--i:7"><circle cy="10" r="13" fill="#ffd98a" opacity=".2"/><path fill="#5a3a12" d="M-2.4-1h4.8v6h-4.8z"/><path fill="#ffe3a0" d="M0 4c4 2 5 5 5 7.500a5 5 0 0 1-10 0C-5 9-4 6 0 4z"/><circle cx="-1.500" cy="10" r="1.500" fill="#fff"/></g></g><g transform="translate(286.7 55.6)"><g class="lamp" style="--i:8"><circle cy="10" r="13" fill="#ffd98a" opacity=".2"/><path fill="#5a3a12" d="M-2.4-1h4.8v6h-4.8z"/><path fill="#ffe3a0" d="M0 4c4 2 5 5 5 7.500a5 5 0 0 1-10 0C-5 9-4 6 0 4z"/><circle cx="-1.500" cy="10" r="1.500" fill="#fff"/></g></g><g transform="translate(257.2 48.1)"><g class="lamp" style="--i:9"><circle cy="10" r="13" fill="#ffd98a" opacity=".2"/><path fill="#5a3a12" d="M-2.4-1h4.8v6h-4.8z"/><path fill="#ffe3a0" d="M0 4c4 2 5 5 5 7.500a5 5 0 0 1-10 0C-5 9-4 6 0 4z"/><circle cx="-1.500" cy="10" r="1.500" fill="#fff"/></g></g><g transform="translate(228.3 36.2)"><g class="lamp" style="--i:10"><circle cy="10" r="13" fill="#ffd98a" opacity=".2"/><path fill="#5a3a12" d="M-2.4-1h4.8v6h-4.8z"/><path fill="#ffe3a0" d="M0 4c4 2 5 5 5 7.500a5 5 0 0 1-10 0C-5 9-4 6 0 4z"/><circle cx="-1.500" cy="10" r="1.500" fill="#fff"/></g></g><circle cx="200" cy="17" r="5.500" fill="#ffd35c"/></svg><div id="w"><p id="m" role="status">Lighting up the booth…</p></div></div>
 <script>
-const say=(t,again)=>{m.textContent=t;if(again){const b=document.createElement('button');b.textContent='Try again';b.onclick=()=>location.reload();document.body.append(b)}};
+const say=(t,again)=>{failed=true;m.textContent=t;if(again){const b=document.createElement('button');b.textContent='Try again';b.onclick=()=>location.reload();w.append(b)}};
+// The lights come on left to right as the page really downloads, but never faster than a slow build-up
+const lamps=[...document.querySelectorAll('.lamp')].map(l=>l.parentNode).sort((a,b)=>a.getCTM().e-b.getCTM().e),t0=performance.now(),SLOW=matchMedia('(prefers-reduced-motion:reduce)').matches?1:3400;
+let got=0,failed=false,lit;
+const all=new Promise(r=>lit=r);
+(function light(){
+  if(failed)return;
+  const n=Math.floor(Math.min(got,(performance.now()-t0)/SLOW)*lamps.length);
+  lamps.slice(0,n).forEach(l=>l.classList.add('lit'));
+  n<lamps.length?requestAnimationFrame(light):setTimeout(lit,1100);
+})();
+async function load(r){
+  const size=+r.headers.get('content-length')||17e5,parts=[],from=r.body.getReader();let n=0;
+  for(;;){const {done,value}=await from.read();if(done)break;parts.push(value);n+=value.length;got=Math.min(.94,n/size)}
+  return new Blob(parts).arrayBuffer();
+}
 (async()=>{
   const k=location.hash.slice(1);
   if(!/^[\w-]{22}$/.test(k))return say('This page opens with the full link inside the heart. Scan the heart again.');
   let d;
-  try{const r=await fetch('page.bin',{cache:'no-cache'});if(!r.ok)throw 0;d=await r.arrayBuffer()}
+  try{const r=await fetch('page.bin',{cache:'no-cache'});if(!r.ok)throw 0;d=await load(r)}
   catch{return say('The booth didn’t load. Check your internet connection.',true)}
   let html;
   try{
@@ -25,6 +64,8 @@ const say=(t,again)=>{m.textContent=t;if(again){const b=document.createElement('
     const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
     html=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},key,d.slice(12)));
   }catch{return say('This link doesn’t match the page. Scan the heart again.')}
+  await Promise.race([Promise.all(['Italiana','Bungee','Caveat Brush'].map(f=>document.fonts.load('20px "'+f+'"'))).catch(()=>{}),new Promise(r=>setTimeout(r,2500))]);
+  got=1;await all;s.className='go';await new Promise(r=>setTimeout(r,700));
   document.open();document.write(html);document.close();
 })();
 </script>
