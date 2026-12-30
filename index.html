@@ -17,7 +17,7 @@ const say=(t,again)=>{m.textContent=t;if(again){const b=document.createElement('
   const k=location.hash.slice(1);
   if(!/^[\w-]{22}$/.test(k))return say('This page opens with the full link inside the heart. Scan the heart again.');
   let d;
-  try{const r=await fetch('page.bin');if(!r.ok)throw 0;d=await r.arrayBuffer()}
+  try{const r=await fetch('page.bin',{cache:'no-cache'});if(!r.ok)throw 0;d=await r.arrayBuffer()}
   catch{return say('The booth didn’t load. Check your internet connection.',true)}
   let html;
   try{
